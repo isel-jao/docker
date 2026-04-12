@@ -34,14 +34,14 @@ services:
     networks:
       - default
 
-  # mongo:
-  #   image: mongo
-  #   container_name: mongo_dev
-  #   restart: unless-stopped
-  #   ports:
-  #     - 27017:27017
-  #   volumes:
-  #     - ./data/mongo:/data/db
-  #   environment:
-  #     - MONGO_INITDB_ROOT_USERNAME=dev
-  #     - MONGO_INITDB_ROOT_PASSWORD=dev
+  mongo:
+    image: mongo:7.0-rc-jammy
+    container_name: mongo_dev
+    restart: unless-stopped
+    ports:
+      - 27017:27017
+    volumes:
+      - ./data/mongo:/data/db
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=dev
+      - MONGO_INITDB_ROOT_PASSWORD=dev

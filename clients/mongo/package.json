@@ -1,0 +1,9 @@
+{
+  "scripts": {
+    "create:db": "bash ./scripts/create-db.bash",
+    "dev": "node --watch src/main.mjs"
+  },
+  "dependencies": {
+    "mongodb": "^7.1.1"
+  }
+}
