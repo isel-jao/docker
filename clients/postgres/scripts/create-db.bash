@@ -1,0 +1,1 @@
+docker exec -e PGPASSWORD=dev -i postgres_dev psql -U dev -d postgres -c "CREATE DATABASE dev;"
