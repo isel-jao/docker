@@ -13,14 +13,14 @@ services:
     networks:
       - default
 
-  # adminer:
-  #   image: adminer
-  #   container_name: adminer_dev
-  #   restart: unless-stopped
-  #   ports:
-  #     - 2000:8080
-  #   networks:
-  #     - default
+  adminer:
+    image: adminer
+    container_name: adminer_dev
+    restart: unless-stopped
+    ports:
+      - 2000:8080
+    networks:
+      - default
 
   # redis:
   #   image: redis
