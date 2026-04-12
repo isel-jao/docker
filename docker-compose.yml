@@ -6,21 +6,21 @@ services:
       POSTGRES_USER: dev
       POSTGRES_PASSWORD: dev
     volumes:
-      - ./data/postgres:/var/lib/postgresql/data
+      - data_postgres:/var/lib/postgresql/data
     ports:
       - 5432:5432
-    restart: unless-stopped
     networks:
       - default
+    restart: unless-stopped
 
   adminer:
     image: adminer
     container_name: adminer_dev
-    restart: unless-stopped
     ports:
       - 2000:8080
     networks:
       - default
+    restart: unless-stopped
 
   redis:
     image: redis:8.6.2-alpine
@@ -28,20 +28,45 @@ services:
     command: ["redis-server", "--requirepass", "dev"]
     ports:
       - 6379:6379
-    volumes:
-      - ./data/redis:/data
-    restart: unless-stopped
     networks:
       - default
+    restart: unless-stopped
 
   mongo:
     image: mongo:7.0-rc-jammy
     container_name: mongo_dev
-    restart: unless-stopped
     ports:
       - 27017:27017
     volumes:
-      - ./data/mongo:/data/db
+      - data_mongo:/data/db
     environment:
       - MONGO_INITDB_ROOT_USERNAME=dev
       - MONGO_INITDB_ROOT_PASSWORD=dev
+    networks:
+      - default
+    restart: unless-stopped
+
+  emqx:
+    image: emqx/emqx:5.8.0 # v5 syntax is specific
+    container_name: emqx_dev
+    ports:
+      - "1883:1883"
+      - "18083:18083"
+    environment:
+      - "EMQX_NODE_NAME=emqx@node1.emqx.io"
+      - "EMQX_DASHBOARD__DEFAULT_PASSWORD=public"
+      # Correcting the Auth structure for v5
+      - "EMQX_AUTHENTICATION__1__ENABLE=true"
+      - "EMQX_AUTHENTICATION__1__MECHANISM=password_based"
+      - "EMQX_AUTHENTICATION__1__BACKEND=built_in_database"
+      - "EMQX_AUTHENTICATION__1__USER_ID_TYPE=username"
+    volumes:
+      - emqx_data:/opt/emqx/data
+    networks:
+      - default
+    restart: unless-stopped
+
+volumes:
+  data_postgres:
+  data_mongo:
+  emqx_data:
