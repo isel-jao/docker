@@ -3,6 +3,7 @@ import { Redis } from "ioredis";
 const redis = new Redis({
   host: "localhost",
   port: 6379,
+  username: "dev",
   password: "dev",
   db: 0,
   lazyConnect: true,
