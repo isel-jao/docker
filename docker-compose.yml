@@ -25,7 +25,9 @@ services:
   redis:
     image: redis:8.6.2-alpine
     container_name: redis_dev
-    command: ["redis-server", "--requirepass", "dev"]
+    command: ["redis-server", "--aclfile", "/usr/local/etc/redis/users.acl"]
+    volumes:
+      - ./config/redis/users.acl:/usr/local/etc/redis/users.acl:ro
     ports:
       - 6379:6379
     networks:
